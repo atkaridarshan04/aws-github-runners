@@ -19,21 +19,12 @@ Scope is deliberately just the compute/pipeline layer — how jobs get a runner,
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    A[Developer pushes / opens PR] --> B[GitHub detects workflow trigger]
-    B --> C[GitHub App webhook fires]
-    C --> D[API Gateway]
-    D --> E[Webhook Lambda<br/>validates signature]
-    E --> F[Scale-up Lambda]
-    F --> G[EC2 Spot instance launched<br/>from custom AMI]
-    G --> H[Runner boots & registers with GitHub]
-    H --> I[Job executes on runner]
-    I --> P[Job finishes<br/>runner deregisters & terminates]
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/architecture-dark.svg">
+  <img src="./docs/assets/architecture-light.svg" alt="Architecture: Every job gets a new server, which is deleted after it">
+</picture>
 
-    style G fill:#2b6cb0,color:#fff
-    style P fill:#2f855a,color:#fff
-```
+[Open the diagram in full size](./docs/assets/architecture-full.png)
 
 Full breakdown of each component (webhook Lambda, scale-up Lambda, binary syncer, etc.) is in [docs/01-concepts.md](docs/01-concepts.md).
 
